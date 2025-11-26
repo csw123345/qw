@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中华古物鉴赏</title>
+    <style>
+        /* 样式同你的原样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SimSun", "宋体", serif;
+            background-color: #f5f0e6;
+            color: #5d4037;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 1px solid #d7ccc8;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #4e342e;
+        }
+
+        .intro {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: justify;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .artifact-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform .3s ease;
+            cursor: pointer;
+        }
+
+        .artifact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .artifact-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #5d4037;
+            border-bottom: 1px solid #d7ccc8;
+            padding-bottom: 8px;
+        }
+
+        .artifact-card p {
+            font-size: .95rem;
+        }
+
+        .artifact-card img,
+        .featured-section img {
+            width: 100%;
+            max-width: 320px;
+            margin-top: 14px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .featured {
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .featured h2 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #4e342e;
+        }
+
+        .featured-content {
+            display: flex;
+            gap: 30px;
+        }
+
+        .featured-text {
+            flex: 2;
+        }
+
+        .featured-section {
+            margin-bottom: 20px;
+        }
+
+        .featured-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #5d4037;
+        }
+
+        .featured-section p {
+            font-size: .95rem;
+            text-align: justify;
+        }
+
+        .featured-button {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            background: #8d6e63;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color .3s;
+        }
+
+        .btn:hover {
+            background: #6d4c41;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid #d7ccc8;
+            font-size: .9rem;
+            color: #795548;
+        }
+
+        @media(max-width:900px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .featured-content {
+                flex-direction: column
+            }
+        }
+
+        @media(max-width:600px) {
+            .gallery {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>中华古物鉴赏</h1>
+            <p class="intro">中华文明五千年，留下了无数珍贵的文化瑰宝。每一件古物都承载着历史的记忆，见证着文明的演进。让我们一同走进这些珍贵的文化遗产，感受历史的厚重与艺术的魅力。</p>
+        </header>
+        <main>
+            <div class="gallery">
+                <div class="artifact-card" data-artifact="马踏飞燕">
+                    <h3>马踏飞燕</h3>
+                    <p>马踏飞燕，又名马踏龙，原脊马，为双角鹰，原产于浙江金鸡湖。别名凤头，是中国金丝燕的国形。</p>
+                    <img src="img/01.jpg" alt="马踏飞燕">
+                </div>
+                <div class="artifact-card" data-artifact="金缕玉衣">
+                    <h3>金缕玉衣</h3>
+                    <p>金缕玉衣是汉代皇帝和各级贵族为后身穿用的金装，用金丝串上片状缀而成，隐没于古代礼仪中最高规格的胸冠。</p>
+                    <img src="./img/02.webp" alt="金缕玉衣">
+                </div>
+                <div class="artifact-card" data-artifact="青铜鼎">
+                    <h3>青铜鼎</h3>
+                    <p>青铜鼎是商周时期重要的礼器，既是烹煮食物的器具，也是象征权力和地位的礼器。</p>
+                    <img src="./img/03.png" alt="青铜鼎">
+                </div>
+                <div class="artifact-card" data-artifact="唐三彩">
+                    <h3>唐三彩</h3>
+                    <p>唐三彩是唐代盛行的低温彩釉陶器，以黄、绿、白三色为主，造型生动，色彩绚丽。</p>
+                    <img src="./img/04.webp" alt="唐三彩">
+                </div>
+                <div class="artifact-card" data-artifact="青花瓷">
+                    <h3>青花瓷</h3>
+                    <p>青花瓷是中国瓷器的代表，以钴料在瓷胎上绘画，罩以透明釉，经高温烧成，蓝白相映，典雅清新。</p>
+                    <img src="img/05.png" alt="青花瓷">
+                </div>
+                <div class="artifact-card" data-artifact="玉琮琮">
+                    <h3>玉琮琮</h3>
+                    <p>玉琮琮是新石器时代良渚文化的典型玉器，外方内圆，象征天圆地方，是重要的礼器。</p>
+                    <img src="img/06.jpg" alt="玉琮">
+                </div>
+            </div>
+            <div class="featured">
+                <h2 id="featuredTitle">马踏飞燕</h2>
+                <div class="featured-content" id="featuredContent">
+                    <div class="featured-text">
+                        <div class="featured-section">
+                            <h4>历史背景</h4>
+                            <p>马踏飞燕1969年出土于甘肃省武威市雷台汉墓，为东汉时期青铜器，是汉代青铜艺术的杰出代表。</p>
+
+                        </div>
+                        <div class="featured-section">
+                            <h4>工艺特点</h4>
+                            <p>马踏飞燕造型独特，马匹体态匀称，三足腾空，一足踏在一只飞鸟背上，飞鸟作回首惊视状，衬托出骏马一往无前的矫健身姿和风驰电掣掣的奔腾气势。</p>
+
+                        </div>
+                        <div class="featured-section">
+                            <h4>文物价值</h4>
+                            <p>马踏飞燕体态匀称，造型生动，铸造工艺精湛，将力学与美学完美结合，是中国古代青铜艺术的巅峰之作，被确定为中国旅游业的图形标志。</p>
+
+                        </div>
+                    </div>
+                    <div class="featured-button">
+                        <button class="btn" id="backBtn">返回</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>中华古物鉴赏 © 2021 传承文明，守护遗产</p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const featuredTitle = document.getElementById('featuredTitle');
+            const featuredContent = document.getElementById('featuredContent');
+
+            // 保存原始内容
+            const originalTitle = featuredTitle.textContent;
+            const originalContent = featuredContent.innerHTML;
+
+            // 文物详情数据
+            const artifactData = {
+                '马踏飞燕': {
+                    title: '马踏飞燕',
+                    content: `
+                    <div class="featured-text">
+                        <div class="featured-section">
+                            <h4>历史背景</h4>
+                            <p>马踏飞燕1969年出土于甘肃省武威市雷台汉墓，为东汉时期青铜器，是汉代青铜艺术的杰出代表。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>工艺特点</h4>
+                            <p>马踏飞燕造型独特，马匹体态匀称，三足腾空，一足踏在一只飞鸟背上，飞鸟作回首惊视状，衬托出骏马一往无前的矫健身姿和风驰电掣掣的奔腾气势。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>文物价值</h4>
+                            <p>马踏飞燕体态匀称，造型生动，铸造工艺精湛，将力学与美学完美结合，是中国古代青铜艺术的巅峰之作，被确定为中国旅游业的图形标志。</p>
+                            
+                        </div>
+                    </div>
+                    <div class="featured-button">
+                        <button class="btn" id="backBtn">返回</button>
+                    </div>
+                `
+                },
+                '金缕玉衣': {
+                    title: '金缕玉衣',
+                    content: `
+                    <div class="featured-text">
+                        <div class="featured-section">
+                            <h4>历史背景</h4>
+                            <p>金缕玉衣源自汉代，是皇族贵族死后用玉片和金线穿制而成的殓殓服，象征着不朽和尊贵，主要发现于东汉王侯墓葬。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>工艺特点</h4>
+                            <p>每件金缕玉衣都用数百至数千片玉片制成，由金丝串联，实现了玉与金的紧密结合，非常考验制作者的技艺。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>文物价值</h4>
+                            <p>金缕玉衣是中国玉器和金工艺的结合典范，反映了汉代丧葬制度与当时的审美和技术发展。</p>
+                            
+                        </div>
+                    </div>
+                    <div class="featured-button">
+                        <button class="btn" id="backBtn">返回</button>
+                    </div>
+                `
+                },
+                '青铜鼎': {
+                    title: '青铜鼎',
+                    content: `
+                    <div class="featured-text">
+                        <div class="featured-section">
+                            <h4>历史背景</h4>
+                            <p>青铜鼎是商周时期重要的礼器，既是烹煮食物的器具，也是象征权力和地位的礼器，主要用于祭祀和宴飨。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>工艺特点</h4>
+                            <p>青铜鼎采用范铸法制作，器型庄重，纹饰精美，常见的有饕餮纹、夔龙纹等，体现了古代青铜铸造技术的高超水平。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>文物价值</h4>
+                            <p>青铜鼎是研究古代社会制度、礼仪文化和青铜工艺的重要实物资料，具有极高的历史价值和艺术价值。</p>
+                            
+                        </div>
+                    </div>
+                    <div class="featured-button">
+                        <button class="btn" id="backBtn">返回</button>
+                    </div>
+                `
+                },
+                '唐三彩': {
+                    title: '唐三彩',
+                    content: `
+                    <div class="featured-text">
+                        <div class="featured-section">
+                            <h4>历史背景</h4>
+                            <p>唐三彩是唐代盛行的低温彩釉陶器，主要用于随葬品，反映了唐代厚葬之风和中外文化交流的盛况。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>工艺特点</h4>
+                            <p>以黄、绿、白三色为主，采用二次烧成工艺，釉色流淌自然，造型生动逼真，尤以马和骆驼俑最为著名。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>文物价值</h4>
+                            <p>唐三彩是唐代艺术成就的代表，不仅具有很高的艺术价值，也是研究唐代社会生活、服饰、军事等方面的重要资料。</p>
+                            
+                        </div>
+                    </div>
+                    <div class="featured-button">
+                        <button class="btn" id="backBtn">返回</button>
+                    </div>
+                `
+                },
+                '青花瓷': {
+                    title: '青花瓷',
+                    content: `
+                    <div class="featured-text">
+                        <div class="featured-section">
+                            <h4>历史背景</h4>
+                            <p>青花瓷始创于元代，明清时期发展至顶峰，是中国瓷器的重要代表，也是世界陶瓷艺术的瑰宝。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>工艺特点</h4>
+                            <p>以钴蓝色料在瓷胎上绘画，施以透明釉高温烧成，蓝白分明，经久不褪。图案多样，雅致大方。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>文物价值</h4>
+                            <p>青花瓷影响深远，被誉为"中国的名片"，是中外文化交流的见证。</p>
+                            
+                        </div>
+                    </div>
+                    <div class="featured-button">
+                        <button class="btn" id="backBtn">返回</button>
+                    </div>
+                `
+                },
+                '玉琮琮': {
+                    title: '玉琮琮',
+                    content: `
+                    <div class="featured-text">
+                        <div class="featured-section">
+                            <h4>历史背景</h4>
+                            <p>玉琮琮来源于新石器时代的良渚文化，是重要的礼器，出土于浙江一带遗址。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>工艺特点</h4>
+                            <p>外方内圆，切割精细，雕有神人或动物图案，象征天圆地方、权力与信仰合一。</p>
+                            
+                        </div>
+                        <div class="featured-section">
+                            <h4>文物价值</h4>
+                            <p>玉琮琮为中国古玉中的珍品，是研究古代宗教礼仪、社会制度的重要实物。</p>
+                            
+                        </div>
+                    </div>
+                    <div class="featured-button">
+                        <button class="btn" id="backBtn">返回</button>
+                    </div>
+                `
+                }
+            };
+
+            // 动态绑定"返回"按钮事件
+            function bindBackBtn() {
+                const backBtn = document.getElementById('backBtn');
+                if (backBtn) backBtn.onclick = restoreFeatured;
+            }
+
+            // 还原 featured区内容到马踏飞燕
+            function restoreFeatured() {
+                featuredTitle.textContent = '马踏飞燕';
+                featuredContent.innerHTML = artifactData['马踏飞燕'].content;
+                bindBackBtn();
+            }
+
+            // 显示指定文物的详情
+            function showArtifactDetail(artifactName) {
+                if (artifactData[artifactName]) {
+                    featuredTitle.textContent = artifactData[artifactName].title;
+                    featuredContent.innerHTML = artifactData[artifactName].content;
+                    bindBackBtn();
+                }
+            }
+
+            // 初始绑定返回按钮
+            bindBackBtn();
+
+            // 为每个文物卡片添加点击事件
+            document.querySelectorAll('.artifact-card').forEach(card => {
+                card.addEventListener('click', function () {
+                    const artifactName = this.getAttribute('data-artifact');
+                    showArtifactDetail(artifactName);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
